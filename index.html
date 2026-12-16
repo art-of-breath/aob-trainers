@@ -863,11 +863,11 @@
   }
 </script>
 <script>
-  /* Kontaktformular → n8n „AoB-Kontakt“. Honeypot + Mindestdauer prüft n8n. */
+  /* Kontaktformular → formular.nicosmat.com (Annahme mit Ausfallpuffer, Repo Enizeo/formular-annahme) → n8n „AoB-Kontakt“. Honeypot + Mindestdauer prüft n8n. */
   (() => {
     const F = document.getElementById('kontakt');
     if (!F) return;
-    const ENDPOINT = 'https://n8n.nicosmat.com/webhook/aob-page-kontakt';
+    const ENDPOINT = 'https://formular.nicosmat.com/a/aob-kontakt';
     const START = Date.now();
     const MSG = document.getElementById('kontakt-msg');
     const BTN = F.querySelector('button[type=submit]');

@@ -848,12 +848,13 @@
   document.querySelectorAll('[data-arrow]').forEach(el => el.innerHTML = ARROW);
   document.querySelectorAll('[data-chevron]').forEach(el => el.innerHTML = CHEVRON);
 
-  /* Bewerbungsformular → n8n → Google Sheet. Kein Tracker: beim Laden holt die Seite nur
-     die Überschrift-Schrift von Adobe Fonts, Formulardaten gehen ausschließlich beim
-     Absenden an den n8n-Webhook und sonst nie.
+  /* Bewerbungsformular → formular.nicosmat.com (Annahme mit Ausfallpuffer, Repo
+     Enizeo/formular-annahme) → n8n → Google Sheet. Kein Tracker: beim Laden holt die Seite
+     nur die Überschrift-Schrift von Adobe Fonts, Formulardaten gehen ausschließlich beim
+     Absenden an den Annahmedienst und sonst nie.
      Der Server prüft alles noch einmal, die Prüfung hier spart nur den Umweg. */
   (function () {
-    const ENDPOINT = 'https://n8n.nicosmat.com/webhook/aob-page-bewerbung';
+    const ENDPOINT = 'https://formular.nicosmat.com/a/aob-bewerbung';
     const DRAFT_KEY = 'aob-bewerbung-draft';
     const FALLBACK = 'Da ist leider etwas schiefgelaufen. Schick deine Angaben gern direkt an info@art-of-breath.com, dann kommen sie sicher an.';
     const MAX_SCHWERPUNKTE = 4;
